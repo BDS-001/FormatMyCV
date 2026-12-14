@@ -1,3 +1,4 @@
+import { useEffect, useId, useRef } from 'react'
 import styles from './ConfirmationModal.module.css'
 
 const ConfirmationModal = ({
@@ -5,45 +6,53 @@ const ConfirmationModal = ({
   onConfirm,
   onCancel,
   message,
+  confirmLabel = 'Confirm',
   title = 'Confirm action',
 }) => {
-  if (!isOpen) return null
+  const dialogRef = useRef(null)
+  const id = useId()
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (isOpen && !dialog.open) dialog.showModal()
+    else if (!isOpen && dialog.open) dialog.close()
+  }, [isOpen])
 
   return (
-    <div className={styles.modalOverlay}>
-      <div
-        className={styles.modalContent}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-        aria-describedby="modal-desc"
-      >
-        <div className={styles.modalHeader}>
-          <h3 id="modal-title" className={styles.modalTitle}>
-            {title}
-          </h3>
-        </div>
-
-        <p id="modal-desc" className={styles.modalBody}>
-          {message}
-        </p>
-
-        <div className={styles.modalButtons}>
-          <button
-            className={`${styles.modalBtn} ${styles.cancelButton}`}
-            onClick={onCancel}
-          >
-            No
-          </button>
-          <button
-            className={`${styles.modalBtn} ${styles.confirmButton}`}
-            onClick={onConfirm}
-          >
-            Yes
-          </button>
-        </div>
+    <dialog
+      ref={dialogRef}
+      className={`${styles.modalContent} noPrint`}
+      aria-labelledby={`${id}-title`}
+      aria-describedby={`${id}-desc`}
+      onClose={onCancel}
+    >
+      <div className={styles.modalHeader}>
+        <h2 id={`${id}-title`} className={styles.modalTitle}>
+          {title}
+        </h2>
       </div>
-    </div>
+
+      <p id={`${id}-desc`} className={styles.modalBody}>
+        {message}
+      </p>
+
+      <div className={styles.modalButtons}>
+        <button
+          type="button"
+          className={`${styles.modalBtn} ${styles.cancelButton}`}
+          onClick={onCancel}
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          className={`${styles.modalBtn} ${styles.confirmButton}`}
+          onClick={onConfirm}
+        >
+          {confirmLabel}
+        </button>
+      </div>
+    </dialog>
   )
 }
 

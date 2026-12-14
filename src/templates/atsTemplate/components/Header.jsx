@@ -30,10 +30,12 @@ const Header = memo(({ personalInfo }) => {
   return (
     <header className={styles.uniHeader}>
       <div className={styles.uniNameRow}>
-        <h1 className={styles.uniName}>{data.fullName}</h1>
+        {data.fullName && <h2 className={styles.uniName}>{data.fullName}</h2>}
         {data.jobTitle && (
           <>
-            <span className={styles.uniSeparator}>|</span>
+            <span className={styles.uniSeparator} aria-hidden="true">
+              |
+            </span>
             <span className={styles.uniTitle}>{data.jobTitle}</span>
           </>
         )}
@@ -41,7 +43,11 @@ const Header = memo(({ personalInfo }) => {
       <div className={styles.uniContact}>
         {contactItems.map((item, idx) => (
           <React.Fragment key={idx}>
-            {idx > 0 && <span className={styles.uniContactDivider}>|</span>}
+            {idx > 0 && (
+              <span className={styles.uniContactDivider} aria-hidden="true">
+                |
+              </span>
+            )}
             <span className={styles.uniContactItem}>{item}</span>
           </React.Fragment>
         ))}

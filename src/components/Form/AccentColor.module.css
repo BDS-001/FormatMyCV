@@ -24,7 +24,7 @@
 .colorInput {
   width: 40px;
   height: 36px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--control-border);
   border-radius: 8px;
   cursor: pointer;
   background: rgba(255, 255, 255, 0.04);

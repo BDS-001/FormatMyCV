@@ -7,12 +7,12 @@ import SkillsSection from './SkillsSection'
 
 export default function CleanMain({ resumeData }) {
   return (
-    <main className={styles.cleanMain}>
+    <div className={styles.cleanMain}>
       <SummarySection summary={resumeData.personalInfo?.summary} />
       <ExperienceSection experience={resumeData.experience} />
       <EducationSection education={resumeData.education} />
       <ProjectsSection projects={resumeData.projects} />
       <SkillsSection skills={resumeData.skills} />
-    </main>
+    </div>
   )
 }

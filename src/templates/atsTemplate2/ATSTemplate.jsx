@@ -14,14 +14,14 @@ const ATSTemplate2 = ({ resumeData, accentColor = '' }) => {
       className={styles.atsContent}
       style={{ '--accent-color': templateAccentColor }}
     >
-      <main className={styles.atsMain}>
+      <div className={styles.atsMain}>
         <ATSHeader personalInfo={resumeData.personalInfo} />
         <SummarySection summary={resumeData.personalInfo?.summary} />
         <ExperienceSection experience={resumeData.experience} />
         <EducationSection education={resumeData.education} />
         <ProjectsSection projects={resumeData.projects} />
         <ATSSkillsSection skills={resumeData.skills} />
-      </main>
+      </div>
     </div>
   )
 }

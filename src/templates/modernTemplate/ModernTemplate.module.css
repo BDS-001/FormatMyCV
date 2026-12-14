@@ -1,21 +1,16 @@
-/* =================================
-   MODERN TEMPLATE STYLES
-   ================================= */
 .modernContent {
   color: #000000;
   font-size: 12px;
   font-family: Arial, Helvetica, sans-serif;
   display: flex;
   min-height: 11in;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
-
-/* =================================
-   RESUME SIDEBAR
-   ================================= */
 .modernContent .resumeSidebar {
   width: 220px;
   background-color: var(--accent-color, #57372c);
-  color: #ffffff;
+  color: var(--sidebar-text, #ffffff);
   padding: 30px 20px;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
@@ -40,7 +35,7 @@
 }
 
 .modernContent .sidebarPhotoPlaceholder {
-  color: rgba(255, 255, 255, 0.7);
+  color: color-mix(in srgb, currentColor 70%, transparent);
   font-size: 40px;
   font-weight: 300;
 }
@@ -54,10 +49,10 @@
   font-weight: 600;
   font-size: 14px;
   letter-spacing: 1px;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
   position: relative;
   padding-bottom: 8px;
-  color: rgba(255, 255, 255, 0.9);
+  color: color-mix(in srgb, currentColor 90%, transparent);
 }
 
 .modernContent .sidebarSectionTitle::after {
@@ -73,14 +68,10 @@
 .modernContent .sidebarSectionContent {
   font-size: 11px;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.85);
+  color: color-mix(in srgb, currentColor 85%, transparent);
   word-wrap: break-word;
   overflow-wrap: break-word;
 }
-
-/* =================================
-   CONTACT INFORMATION
-   ================================= */
 .modernContent .contactItem {
   display: flex;
   align-items: flex-start;
@@ -99,10 +90,6 @@
   font-size: 11px;
   word-break: break-word;
 }
-
-/* =================================
-   RESUME MAIN CONTENT
-   ================================= */
 .modernContent .resumeMain {
   flex: 1;
   padding: 30px;
@@ -120,7 +107,7 @@
   font-size: 28px;
   font-weight: 700;
   letter-spacing: 1px;
-  margin-bottom: 5px;
+  margin: 0 0 5px;
   color: var(--accent-color, #57372c);
   text-transform: uppercase;
 }
@@ -129,13 +116,9 @@
   color: #000000;
   font-size: 16px;
   font-weight: 600;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
   letter-spacing: 0.5px;
 }
-
-/* =================================
-   RESUME SECTIONS
-   ================================= */
 .modernContent .resumeSection {
   margin-bottom: 20px;
   position: relative;
@@ -147,7 +130,7 @@
   letter-spacing: 1px;
   color: var(--accent-color, #57372c);
   padding-bottom: 6px;
-  margin-bottom: 12px;
+  margin: 0 0 12px;
   position: relative;
   text-transform: uppercase;
   border-bottom: 1px solid #e8ddcb;
@@ -162,18 +145,10 @@
   height: 3px;
   background-color: var(--accent-color, #57372c);
 }
-
-/* =================================
-   RESUME SECTION CONTENT
-   ================================= */
 .modernContent .resumeSectionContent {
   color: #000000;
   line-height: 1.4;
 }
-
-/* =================================
-   RESUME ITEMS
-   ================================= */
 .modernContent .resumeItem {
   margin-bottom: 14px;
   position: relative;
@@ -194,6 +169,7 @@
 .modernContent .resumeItemHeader {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   font-weight: 600;
   margin-bottom: 3px;
 }
@@ -204,9 +180,19 @@
   line-height: 1.4;
 }
 
-/* =================================
-   PROJECT LINKS
-   ================================= */
+.modernContent .resumeItemTitle {
+  font-size: inherit;
+  margin: 0;
+}
+
+.modernContent .resumeItemDate {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.modernContent .resumeItemDescription {
+  margin-top: 3px;
+}
 .modernContent .resumeItemLink a {
   color: var(--accent-color, #57372c);
   text-decoration: none;
@@ -218,10 +204,6 @@
 .modernContent .resumeItemLink a:hover {
   opacity: 0.8;
 }
-
-/* =================================
-   BULLET POINTS
-   ================================= */
 .modernContent .bulletPoints {
   list-style: disc;
   padding-left: 16px;
@@ -235,10 +217,6 @@
 .modernContent .bulletPoints > *::marker {
   color: var(--accent-color, #57372c);
 }
-
-/* =================================
-   SKILLS SECTION
-   ================================= */
 .modernContent .resumeSkills {
   display: flex;
   flex-wrap: wrap;
@@ -307,14 +285,10 @@
   opacity: 0.8;
 }
 
-/* =================================
-   RESPONSIVE STYLES
-   ================================= */
-
 @media print {
   .modernContent .resumeSidebar {
     background-color: var(--accent-color, #57372c);
-    color: #ffffff;
+    color: var(--sidebar-text, #ffffff);
   }
 
   .modernContent .sidebarSection {
@@ -328,4 +302,23 @@
   .modernContent .contactItem {
     background: transparent;
   }
+}
+.modernContent .resumeMain,
+.modernContent .resumeSidebar {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.modernContent li {
+  break-inside: avoid;
+}
+.modernContent .resumeSectionTitle,
+.modernContent .resumeItem > :not(:last-child) {
+  break-after: avoid;
+}
+.modernContent .resumeSection:last-child,
+.modernContent .resumeSection:last-child > :last-child,
+.modernContent .resumeSection:last-child .resumeItem:last-child,
+.modernContent .sidebarSection:last-child {
+  margin-bottom: 0;
 }

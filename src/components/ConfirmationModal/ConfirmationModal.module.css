@@ -1,25 +1,18 @@
-.modalOverlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: grid;
-  place-items: center;
-  z-index: 2000;
-  opacity: 0;
-  animation: overlayFade 0.22s ease forwards;
-}
-
 .modalContent {
   background: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--control-border);
   border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   width: min(480px, 92vw);
   padding: 1.2rem 1.2rem 1rem;
   color: var(--text);
-  transform: translateY(10px) scale(0.98);
-  opacity: 0;
-  animation: panelIn 0.24s ease forwards;
+  overscroll-behavior: contain;
+}
+
+.modalContent::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 .modalHeader {
@@ -50,7 +43,7 @@
 
 .modalBtn {
   appearance: none;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--control-border);
   cursor: pointer;
   padding: 0.55rem 0.9rem;
   border-radius: 8px;
@@ -81,7 +74,7 @@
 
 .cancelButton {
   background: transparent;
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--control-border);
   color: var(--muted);
 }
 
@@ -90,15 +83,25 @@
   border-color: rgba(255, 255, 255, 0.15);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .modalContent[open] {
+    animation: panelIn 0.24s ease;
+  }
+
+  .modalContent[open]::backdrop {
+    animation: overlayFade 0.22s ease;
+  }
+}
+
 @keyframes overlayFade {
-  to {
-    opacity: 1;
+  from {
+    opacity: 0;
   }
 }
 
 @keyframes panelIn {
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
   }
 }

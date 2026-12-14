@@ -1,5 +1,6 @@
-import { useContext } from 'react'
+import { useContext, useState } from 'react'
 import { editorContext } from '../../context/editContext'
+import { SECTIONS } from '../../data/sections'
 import PersonalInfo from '../Form/PersonalInfo'
 import Summary from '../Form/Summary'
 import Education from '../Form/Education'
@@ -7,53 +8,37 @@ import WorkExperience from '../Form/WorkExperience'
 import Skills from '../Form/Skills'
 import Projects from '../Form/Projects'
 import AccentColor from '../Form/AccentColor'
-import styles from './EditPanel.module.css'
+import SidePanel from '../SidePanel/SidePanel'
+
+const FORMS = {
+  personal: PersonalInfo,
+  summary: Summary,
+  education: Education,
+  experience: WorkExperience,
+  skills: Skills,
+  projects: Projects,
+  accentColor: AccentColor,
+}
 
 export default function EditPanel() {
   const { activeSection, isEditPanelOpen, closeEditPanel } =
     useContext(editorContext)
 
-  const renderActiveSection = () => {
-    switch (activeSection) {
-      case 'personal':
-        return <PersonalInfo />
-      case 'summary':
-        return <Summary />
-      case 'education':
-        return <Education />
-      case 'experience':
-        return <WorkExperience />
-      case 'skills':
-        return <Skills />
-      case 'projects':
-        return <Projects />
-      case 'accentColor':
-        return <AccentColor />
-      default:
-        return null
-    }
-  }
+  const [shown, setShown] = useState(activeSection)
+  if (activeSection && activeSection !== shown) setShown(activeSection)
+
+  const Form = FORMS[shown]
+  const title = SECTIONS.find(section => section.id === shown)?.label
 
   return (
-    <div
-      className={`${styles.editPanel} ${isEditPanelOpen ? styles.open : ''} noPrint`}
+    <SidePanel
+      id="edit-panel"
+      side="left"
+      title={title ?? 'Editor'}
+      isOpen={isEditPanelOpen}
+      onClose={closeEditPanel}
     >
-      <div className={styles.editPanelContent}>
-        {isEditPanelOpen && (
-          <>
-            <div className={styles.editPanelHeader}>
-              <h2>
-                {activeSection?.charAt(0).toUpperCase() +
-                  activeSection?.slice(1)}
-              </h2>
-              <button className={styles.closePanelBtn} onClick={closeEditPanel}>
-                ×
-              </button>
-            </div>
-            <div className={styles.editPanelForm}>{renderActiveSection()}</div>
-          </>
-        )}
-      </div>
-    </div>
+      {Form && <Form key={shown} />}
+    </SidePanel>
   )
 }

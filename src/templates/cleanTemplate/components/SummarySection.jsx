@@ -6,7 +6,7 @@ const SummarySection = memo(({ summary }) => {
 
   return (
     <section className={styles.cleanSection}>
-      <h2 className={styles.cleanSectionTitle}>Summary</h2>
+      <h3 className={styles.cleanSectionTitle}>Summary</h3>
       <div className={styles.cleanSummary}>{summary}</div>
     </section>
   )

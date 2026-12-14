@@ -1,15 +1,10 @@
 import { memo } from 'react'
 import styles from '../ATSTemplate.module.css'
-import { stripProtocol } from '../../../utils/formatters'
+import { stripProtocol, hrefFor } from '../../../utils/formatters'
+import BulletedText from '../../../components/BulletedText'
 
 const ProjectsSection = memo(({ projects = [] }) => {
   if (projects.length === 0) return null
-
-  const formatDescription = description => ({
-    __html: description.replace(/\n/g, '<br/>'),
-  })
-
-  const hrefFor = link => (link.startsWith('http') ? link : `//${link}`)
 
   return (
     <section className={styles.resumeSection}>
@@ -31,9 +26,10 @@ const ProjectsSection = memo(({ projects = [] }) => {
                 </div>
               )}
             </header>
-            <div
+            <BulletedText
+              text={project.description}
               className={styles.resumeItemDescription}
-              dangerouslySetInnerHTML={formatDescription(project.description)}
+              listClassName={styles.bulletList}
             />
           </article>
         ))}

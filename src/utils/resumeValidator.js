@@ -8,44 +8,37 @@ export function getExampleResume() {
   return example
 }
 
+export function isPlainObject(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value)
+}
+
 export function getValidatedResumeData(resumeData) {
-  return validateObject(resumeSchema, resumeData)
+  if (!isPlainObject(resumeData)) {
+    throw new Error('Resume data must be a JSON object')
+  }
+  return validate(resumeSchema, resumeData)
 }
 
 export function getResumeSchema() {
   return resumeSchema
 }
 
-function validateType(schema, userData) {
-  //array can be blank i must validate first
+function validate(schema, userData) {
   if (Array.isArray(schema)) {
-    return Array.isArray(userData) && userData.length > 0
-      ? validateArray(schema, userData)
+    return Array.isArray(userData)
+      ? userData.map(item => validate(schema[0], item))
       : []
   }
 
-  if (typeof schema !== typeof userData) return schema
-
-  if (typeof schema === 'object') {
-    return validateObject(schema, userData)
+  if (isPlainObject(schema)) {
+    const source = isPlainObject(userData) ? userData : {}
+    return Object.fromEntries(
+      Object.entries(schema).map(([key, val]) => [
+        key,
+        validate(val, source[key]),
+      ])
+    )
   }
 
-  return userData
-}
-
-function validateArray(schema, userData) {
-  const arraySchema = schema[0]
-  const res = []
-  for (let i = 0; i < userData.length; i++) {
-    res.push(validateType(arraySchema, userData[i]))
-  }
-  return res
-}
-
-function validateObject(schema, userData) {
-  const res = {}
-  for (const [key, val] of Object.entries(schema)) {
-    res[key] = userData[key] ? validateType(val, userData[key]) : val
-  }
-  return res
+  return typeof userData === typeof schema ? userData : schema
 }

@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import styles from '../ATSTemplate.module.css'
+import { formatDateRange } from '../../../utils/formatters'
 
 const EducationSection = memo(({ education = [] }) => {
   if (education.length === 0) return null
@@ -12,15 +13,12 @@ const EducationSection = memo(({ education = [] }) => {
           <article key={index} className={styles.resumeItem}>
             <header className={styles.resumeItemHeader}>
               <h4 className={styles.resumeItemTitle}>{edu.degree}</h4>
-              <time className={styles.resumeItemDate}>
-                {edu.startDate && edu.endDate
-                  ? `${edu.startDate} - ${edu.endDate}`
-                  : edu.startDate || edu.endDate || ''}
-              </time>
+              <span className={styles.resumeItemDate}>
+                {formatDateRange(edu.startDate, edu.endDate)}
+              </span>
             </header>
             <div className={styles.resumeItemSubtitle}>
-              {edu.school}
-              {edu.location ? ` — ${edu.location}` : ''}
+              {[edu.school, edu.location].filter(Boolean).join(' — ')}
             </div>
             {edu.gpa && (
               <div className={styles.resumeItemDetail}>GPA: {edu.gpa}</div>

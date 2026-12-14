@@ -1,30 +1,48 @@
 import { memo } from 'react'
 import styles from '../ModernTemplate.module.css'
+import {
+  stripProtocol,
+  formatDateRange,
+  hrefFor,
+} from '../../../utils/formatters'
+import BulletedText from '../../../components/BulletedText'
 
 const ExperienceSection = memo(({ experience = [] }) => {
   if (experience.length === 0) return null
 
   return (
     <div className={styles.resumeSection}>
-      <div className={styles.resumeSectionTitle}>EXPERIENCE</div>
-      <div id="previewExperience">
+      <h3 className={styles.resumeSectionTitle}>EXPERIENCE</h3>
+      <div>
         {experience.map((exp, index) => (
           <div key={index} className={styles.resumeItem}>
             <div className={styles.resumeItemHeader}>
-              <div className={styles.resumeItemTitle}>{exp.position}</div>
+              {exp.position && (
+                <h4 className={styles.resumeItemTitle}>{exp.position}</h4>
+              )}
               <div className={styles.resumeItemDate}>
-                {exp.startDate} - {exp.endDate}
+                {formatDateRange(exp.startDate, exp.endDate)}
               </div>
             </div>
             <div className={styles.resumeItemSubtitle}>
-              {exp.company} | {exp.location}
+              {[exp.company, exp.location].filter(Boolean).join(' | ')}
             </div>
-            <div
+            {exp.link && (
+              <div className={styles.resumeItemLink}>
+                <a
+                  href={hrefFor(exp.link)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {stripProtocol(exp.link)}
+                </a>
+              </div>
+            )}
+            <BulletedText
+              text={exp.responsibilities}
               className={styles.resumeItemDescription}
-              dangerouslySetInnerHTML={{
-                __html: exp.responsibilities.replace(/\n/g, '<br/>'),
-              }}
-            ></div>
+              listClassName={styles.bulletPoints}
+            />
           </div>
         ))}
       </div>

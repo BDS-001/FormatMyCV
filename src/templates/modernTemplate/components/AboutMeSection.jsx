@@ -6,10 +6,8 @@ const AboutMeSection = memo(({ summary }) => {
 
   return (
     <div className={styles.sidebarSection}>
-      <div className={styles.sidebarSectionTitle}>About Me</div>
-      <div className={styles.sidebarSectionContent} id="sidebarSummary">
-        {summary}
-      </div>
+      <h3 className={styles.sidebarSectionTitle}>About Me</h3>
+      <div className={styles.sidebarSectionContent}>{summary}</div>
     </div>
   )
 })

@@ -1,47 +1,31 @@
 import styles from './Header.module.css'
-import { useContext } from 'react'
-import { resumeContext } from '../../context/resumeContext'
+import { SECTIONS } from '../../data/sections'
 
 export default function Header({
   activeSection,
+  isJsonPanelOpen,
   onSectionClick,
+  onLoadExampleClick,
   onClearClick,
   onJsonSettingsClick,
 }) {
-  const { loadExample } = useContext(resumeContext)
-
   return (
     <header className={styles.header}>
+      <h1 className="visually-hidden">FormatMyCV resume builder</h1>
       <div className={styles.pill} role="group" aria-label="Editor sections">
-        <span className={styles.sectionLabel}>Editor</span>
-        {[
-          'personal',
-          'summary',
-          'education',
-          'experience',
-          'skills',
-          'projects',
-          'accentColor',
-        ].map(section => (
+        <span className={styles.sectionLabel} aria-hidden="true">
+          Editor
+        </span>
+        {SECTIONS.map(({ id, label }) => (
           <button
-            key={section}
-            className={`btn icon edit ${activeSection === section ? styles.active : ''}`}
-            data-edit={
-              section === 'personal'
-                ? 'Personal Info'
-                : section === 'accentColor'
-                  ? 'Accent Color'
-                  : section.charAt(0).toUpperCase() + section.slice(1)
-            }
-            onClick={() => onSectionClick(section)}
+            key={id}
+            type="button"
+            className={`btn icon ${styles.toggle}`}
+            aria-expanded={activeSection === id}
+            aria-controls="edit-panel"
+            onClick={() => onSectionClick(id)}
           >
-            <span>
-              {section === 'personal'
-                ? 'Personal Info'
-                : section === 'accentColor'
-                  ? 'Accent Color'
-                  : section.charAt(0).toUpperCase() + section.slice(1)}
-            </span>
+            {label}
           </button>
         ))}
       </div>
@@ -49,14 +33,26 @@ export default function Header({
       <div className={styles.spacer}></div>
 
       <div className={styles.pill} role="group" aria-label="Controls">
-        <span className={styles.sectionLabel}>Controls</span>
-        <button className="btn ghost" onClick={loadExample}>
+        <span className={styles.sectionLabel} aria-hidden="true">
+          Controls
+        </span>
+        <button
+          type="button"
+          className="btn ghost"
+          onClick={onLoadExampleClick}
+        >
           Load Example
         </button>
-        <button className="btn ghost" onClick={onClearClick}>
+        <button type="button" className="btn ghost" onClick={onClearClick}>
           Clear Resume
         </button>
-        <button className="btn brand" onClick={onJsonSettingsClick}>
+        <button
+          type="button"
+          className={`btn brand ${styles.toggle}`}
+          aria-expanded={isJsonPanelOpen}
+          aria-controls="json-panel"
+          onClick={onJsonSettingsClick}
+        >
           JSON Settings
         </button>
       </div>

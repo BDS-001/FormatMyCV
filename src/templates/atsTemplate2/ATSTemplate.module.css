@@ -48,6 +48,13 @@
   color: #333;
   line-height: 1.3;
 }
+.atsContactItem {
+  white-space: nowrap;
+}
+
+.atsContactItem + .atsContactItem::before {
+  content: ' | ';
+}
 
 .resumeSectionTitle {
   font-size: 13px;
@@ -69,6 +76,7 @@
 }
 
 .resumeItemHeader {
+  gap: 12px;
   margin-bottom: 4px;
   display: flex;
   justify-content: space-between;
@@ -132,6 +140,10 @@
 .resumeItemSubtitle a:hover {
   color: var(--accent-color, #0066cc);
 }
+.bulletList {
+  margin: 0;
+  padding-left: 14px;
+}
 
 .atsSkillsSection {
   margin-top: -6px;
@@ -152,4 +164,20 @@
 
 .skillsList li::marker {
   color: var(--accent-color, #666);
+}
+.atsContent {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.atsContent li {
+  break-inside: avoid;
+}
+.resumeSectionTitle,
+.resumeItem > :not(:last-child) {
+  break-after: avoid;
+}
+.resumeSection:last-child,
+.resumeSection:last-child > :last-child {
+  margin-bottom: 0;
 }

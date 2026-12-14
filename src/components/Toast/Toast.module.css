@@ -16,8 +16,6 @@
   font-size: 0.95rem;
   font-weight: 500;
   z-index: 2000;
-  opacity: 0;
-  animation: fadeInUp 0.3s ease forwards;
 }
 
 .toastError {
@@ -51,6 +49,12 @@
 .toastClose:hover {
   background: rgba(255, 255, 255, 0.06);
   color: var(--text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: fadeInUp 0.3s ease;
+  }
 }
 
 @keyframes fadeInUp {

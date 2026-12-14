@@ -1,28 +1,32 @@
 import { memo } from 'react'
-import { stripProtocol } from '../../../utils/formatters'
+import {
+  stripProtocol,
+  formatDateRange,
+  hrefFor,
+} from '../../../utils/formatters'
 import styles from '../CleanTemplate.module.css'
+import BulletedText from '../../../components/BulletedText'
 
 const ExperienceSection = memo(({ experience = [] }) => {
   if (!experience || experience.length === 0) return null
 
   return (
     <section className={styles.cleanSection}>
-      <h2 className={styles.cleanSectionTitle}>Experience</h2>
+      <h3 className={styles.cleanSectionTitle}>Experience</h3>
       {experience.map((job, index) => (
         <div key={index} className={styles.cleanExperienceItem}>
           <div className={styles.cleanJobHeader}>
             <div>
-              <h3 className={styles.cleanJobTitle}>{job.position}</h3>
+              {job.position && (
+                <h4 className={styles.cleanJobTitle}>{job.position}</h4>
+              )}
               <p className={styles.cleanJobCompany}>
-                {job.company}
+                {[job.company, job.location].filter(Boolean).join(' — ')}
                 {job.link && (
                   <>
-                    {' '}
-                    •{' '}
+                    {(job.company || job.location) && ' • '}
                     <a
-                      href={
-                        job.link.startsWith('http') ? job.link : `//${job.link}`
-                      }
+                      href={hrefFor(job.link)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -33,15 +37,14 @@ const ExperienceSection = memo(({ experience = [] }) => {
               </p>
             </div>
             <div className={styles.cleanJobDates}>
-              {job.startDate} - {job.endDate}
+              {formatDateRange(job.startDate, job.endDate)}
             </div>
           </div>
           {job.responsibilities && (
-            <div
+            <BulletedText
+              text={job.responsibilities}
               className={styles.cleanJobDescription}
-              dangerouslySetInnerHTML={{
-                __html: job.responsibilities.replace(/\n/g, '<br/>'),
-              }}
+              listClassName={styles.cleanBullets}
             />
           )}
         </div>

@@ -6,18 +6,41 @@ import {
   getExampleResume,
   getValidatedResumeData,
   getResumeSchema,
+  isPlainObject,
 } from '../utils/resumeValidator'
-import { useToast } from './toastProvider'
+import { useToast } from '../context/toastContext'
+
+const DEFAULT_ACCENT = '#1a5fb4'
+const TEMPLATES = ['ats', 'ats2', 'clean', 'modern']
+
+function loadResume() {
+  const stored = storageManager.getData()
+  return isPlainObject(stored)
+    ? getValidatedResumeData(stored)
+    : getEmptyResume()
+}
+
+function loadSettings() {
+  const stored = storageManager.getSettings() ?? {}
+  return {
+    template: TEMPLATES.includes(stored.template) ? stored.template : 'ats',
+    accentColor: /^#[0-9a-f]{6}$/i.test(stored.accentColor)
+      ? stored.accentColor
+      : DEFAULT_ACCENT,
+    accentColorEnabled: stored.accentColorEnabled === true,
+  }
+}
 
 export default function ResumeProvider({ children }) {
-  const [resumeData, setResumeData] = useState(
-    () => storageManager.getData() ?? getEmptyResume()
+  const [resumeData, setResumeData] = useState(loadResume)
+  const [settings] = useState(loadSettings)
+  const [currentTemplate, setCurrentTemplate] = useState(settings.template)
+  const [accentColor, setAccentColor] = useState(settings.accentColor)
+  const [accentColorEnabled, setAccentColorEnabled] = useState(
+    settings.accentColorEnabled
   )
-  const [currentTemplate, setCurrentTemplate] = useState('')
-  const [accentColor, setAccentColor] = useState('#1a5fb4')
-  const [accentColorEnabled, setAccentColorEnabled] = useState(false)
   const { showToast } = useToast()
-  const isFirstRender = useRef(true)
+  const loadedData = useRef(resumeData)
 
   const clearData = useCallback(() => {
     setResumeData(getEmptyResume())
@@ -25,25 +48,61 @@ export default function ResumeProvider({ children }) {
   }, [])
 
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
+    if (resumeData === loadedData.current) return
+    if (resumeData === getEmptyResume()) return
+    storageManager.save(resumeData, () =>
+      showToast('Could not save your resume in this browser', 'error')
+    )
+  }, [resumeData, showToast])
+
+  useEffect(() => {
+    storageManager.saveSettings({
+      template: currentTemplate,
+      accentColor,
+      accentColorEnabled,
+    })
+  }, [currentTemplate, accentColor, accentColorEnabled])
+
+  useEffect(() => {
+    const flushIfHidden = () => {
+      if (document.visibilityState === 'hidden') storageManager.flush()
     }
-    storageManager.save(resumeData)
-  }, [resumeData])
+    window.addEventListener('pagehide', storageManager.flush)
+    document.addEventListener('visibilitychange', flushIfHidden)
+    return () => {
+      window.removeEventListener('pagehide', storageManager.flush)
+      document.removeEventListener('visibilitychange', flushIfHidden)
+    }
+  }, [])
 
   const loadExample = useCallback(() => {
     setResumeData(getExampleResume())
   }, [])
 
+  const uploadJsonString = useCallback(
+    text => {
+      try {
+        setResumeData(getValidatedResumeData(JSON.parse(text)))
+        showToast('Resume data imported successfully!')
+        return true
+      } catch (error) {
+        console.warn('Error importing resume data:', error)
+        showToast(
+          'Error importing resume data. Please check if the file format is correct.',
+          'error'
+        )
+        return false
+      }
+    },
+    [showToast]
+  )
+
   const exportResumeJson = useCallback(() => {
     const jsonString = JSON.stringify(resumeData, null, 2)
 
-    // Create a blob and download link
     const blob = new Blob([jsonString], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
 
-    // Create download link and trigger click
     const downloadLink = document.createElement('a')
     downloadLink.href = url
     downloadLink.download = 'resume-data.json'
@@ -51,40 +110,25 @@ export default function ResumeProvider({ children }) {
     downloadLink.click()
     document.body.removeChild(downloadLink)
 
-    // Clean up
     URL.revokeObjectURL(url)
 
     showToast('Resume JSON downloaded successfully!')
   }, [resumeData, showToast])
 
   const importResumeJson = useCallback(
-    event => {
-      const file = event.target.files[0]
+    async event => {
+      const input = event.target
+      const file = input.files[0]
       if (!file) return
 
-      const reader = new FileReader()
-      reader.onload = function (e) {
-        try {
-          const importedResumeData = JSON.parse(e.target.result)
-          const validatedData = getValidatedResumeData(importedResumeData)
-          setResumeData(validatedData)
-
-          showToast('Resume data imported successfully!')
-        } catch (error) {
-          console.error('Error importing resume data:', error)
-          showToast(
-            'Error importing resume data. Please check if the file format is correct.',
-            'error'
-          )
-        }
-
-        // Reset file input
-        event.target.value = ''
+      try {
+        uploadJsonString(await file.text())
+      } catch {
+        showToast('Could not read that file', 'error')
       }
-
-      reader.readAsText(file)
+      input.value = ''
     },
-    [showToast]
+    [showToast, uploadJsonString]
   )
 
   const copyResumeToClipbaord = async () => {
@@ -92,7 +136,7 @@ export default function ResumeProvider({ children }) {
       const resumeString = JSON.stringify(resumeData, null, 2)
       await navigator.clipboard.writeText(resumeString)
       showToast('Resume copied to clipboard')
-    } catch (error) {
+    } catch {
       showToast('Resume failed to copy', 'error')
     }
   }
@@ -122,22 +166,8 @@ export default function ResumeProvider({ children }) {
       const schemaString = JSON.stringify(schema, null, 2)
       await navigator.clipboard.writeText(schemaString)
       showToast('Schema copied to clipboard')
-    } catch (error) {
+    } catch {
       showToast('Schema failed to copy', 'error')
-    }
-  }
-
-  const uploadJsonString = resumeDataString => {
-    const newResumeData = JSON.parse(resumeDataString)
-    try {
-      const validatedData = getValidatedResumeData(newResumeData)
-      setResumeData(validatedData)
-      showToast('Resume data imported successfully!')
-    } catch (error) {
-      showToast(
-        'Error importing resume data. Please check if the file format is correct.',
-        'error'
-      )
     }
   }
 

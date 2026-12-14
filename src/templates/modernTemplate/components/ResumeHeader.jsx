@@ -4,12 +4,12 @@ import styles from '../ModernTemplate.module.css'
 const ResumeHeader = memo(({ personalInfo }) => {
   return (
     <div className={styles.resumeHeader}>
-      <div className={styles.resumeName} id="previewName">
-        {personalInfo?.fullName}
-      </div>
-      <div className={styles.resumeTitle} id="previewTitle">
-        {personalInfo?.jobTitle}
-      </div>
+      {personalInfo?.fullName && (
+        <h2 className={styles.resumeName}>{personalInfo.fullName}</h2>
+      )}
+      {personalInfo?.jobTitle && (
+        <p className={styles.resumeTitle}>{personalInfo.jobTitle}</p>
+      )}
     </div>
   )
 })

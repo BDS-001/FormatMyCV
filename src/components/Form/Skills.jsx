@@ -1,61 +1,50 @@
-import useResume from '../../context/resumeContext'
-import { useMemo } from 'react'
 import styles from './Skills.module.css'
+import useUndoRemove from './useUndoRemove'
 
 export default function Skills() {
-  const { resumeData, setResumeData } = useResume()
+  const { list, replaceList, remove, undo, canUndo, undoRef } =
+    useUndoRemove('skills')
 
-  const updateResume = newSkills => {
-    setResumeData(prev => ({
-      ...prev,
-      skills: [...newSkills],
-    }))
-  }
-  const skills = useMemo(() => {
-    return resumeData.skills || []
-  }, [resumeData.skills])
-
-  const addSkill = () => {
-    setResumeData(prev => ({ ...prev, skills: [...skills, ''] }))
-  }
-
-  const deleteSkill = index => {
-    const newSkills = [...skills]
-    newSkills.splice(index, 1)
-    updateResume(newSkills)
-  }
-
-  const handleInputChange = (e, index) => {
-    const newSkills = [...skills]
-    newSkills[index] = e.target.value
-    updateResume(newSkills)
+  const update = (index, value) => {
+    replaceList(list.map((skill, i) => (i === index ? value : skill)))
   }
 
   return (
     <div className="formSection">
-      <div className="formGroup">
-        <label>List your skills</label>
-        {skills.map((skill, index) => (
+      <fieldset className="fieldGroup">
+        <legend>List your skills</legend>
+        {list.map((skill, index) => (
           <div key={index} className={styles.skillItem}>
             <input
               type="text"
-              id={`skill-${index}`}
+              id={`skills-item-${index}`}
+              aria-label={`Skill ${index + 1}`}
               className={styles.skillInput}
               placeholder="e.g. JavaScript, React, Node.js, Python, AWS"
               value={skill}
-              onChange={e => handleInputChange(e, index)}
+              onChange={e => update(index, e.target.value)}
             />
             <button
               type="button"
               className={`btn danger ${styles.deleteButton}`}
-              onClick={() => deleteSkill(index)}
+              onClick={() => remove(index)}
             >
               Remove
+              <span className="visually-hidden"> skill {index + 1}</span>
             </button>
           </div>
         ))}
-      </div>
-      <button type="button" className="btn brand" onClick={addSkill}>
+      </fieldset>
+      {canUndo && (
+        <button type="button" className="btn" ref={undoRef} onClick={undo}>
+          Undo remove
+        </button>
+      )}{' '}
+      <button
+        type="button"
+        className="btn brand"
+        onClick={() => replaceList([...list, ''])}
+      >
         Add Skill
       </button>
     </div>

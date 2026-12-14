@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import useResume from '../../context/resumeContext'
 import styles from './AccentColor.module.css'
+import { contrastWithWhite } from '../../utils/color'
 
 export default function AccentColor() {
   const {
@@ -47,7 +48,7 @@ export default function AccentColor() {
             onChange={handleColorChange}
             className={styles.colorInput}
             disabled={!accentColorEnabled}
-            aria-label="Pick color"
+            aria-label="Accent color picker"
           />
           <input
             type="text"
@@ -70,6 +71,12 @@ export default function AccentColor() {
             aria-label="Color preview"
           />
         </div>
+        {accentColorEnabled && contrastWithWhite(accentColor) < 4.5 && (
+          <p role="status">
+            This color is light. Headings and links may be hard to read on
+            white.
+          </p>
+        )}
       </div>
     </div>
   )

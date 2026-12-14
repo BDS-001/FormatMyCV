@@ -1,9 +1,10 @@
 import { memo } from 'react'
 import styles from '../AtsTemplate.module.css'
-import { stripProtocol } from '../../../utils/formatters'
+import { stripProtocol, hrefFor } from '../../../utils/formatters'
+import BulletedText from '../../../components/BulletedText'
 
 const ProjectsSection = memo(({ projects = [] }) => {
-  const items = (projects || []).slice(0, 3)
+  const items = projects || []
   if (items.length === 0) return null
 
   return (
@@ -17,7 +18,7 @@ const ProjectsSection = memo(({ projects = [] }) => {
               {p.link && (
                 <span className={styles.uniLink}>
                   <a
-                    href={p.link.startsWith('http') ? p.link : `//${p.link}`}
+                    href={hrefFor(p.link)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -26,9 +27,11 @@ const ProjectsSection = memo(({ projects = [] }) => {
                 </span>
               )}
             </div>
-            {p.description && (
-              <div className={styles.uniItemSub}>{p.description}</div>
-            )}
+            <BulletedText
+              text={p.description}
+              className={styles.uniItemSub}
+              listClassName={styles.uniBulletList}
+            />
           </article>
         ))}
       </div>

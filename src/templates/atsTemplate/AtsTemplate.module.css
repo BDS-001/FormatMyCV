@@ -12,8 +12,6 @@
 .uniMain {
   display: block;
 }
-
-/* Header */
 .uniHeader {
   margin-bottom: 12px;
   text-align: center;
@@ -68,8 +66,6 @@
   color: var(--accent-color, #0645ad);
   text-decoration: underline;
 }
-
-/* Sections */
 .uniSection {
   margin: 10px 0 12px 0;
 }
@@ -88,8 +84,6 @@
 .uniText {
   margin: 0;
 }
-
-/* Lists / items */
 .uniItem {
   margin-bottom: 10px;
 }
@@ -145,8 +139,6 @@
 .uniSkillsList li::marker {
   color: var(--accent-color, #000);
 }
-
-/* Projects */
 .uniProjectHeader {
   display: flex;
   justify-content: space-between;
@@ -171,4 +163,21 @@
 
 .uniItemSub a:hover {
   color: var(--accent-color, #0645ad);
+}
+.uniContent {
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.uniContent li {
+  break-inside: avoid;
+}
+.uniSectionTitle,
+.uniItem > :not(:last-child) {
+  break-after: avoid;
+}
+.uniSection:last-child,
+.uniSection:last-child > :last-child,
+.uniSection:last-child .uniItem:last-child {
+  margin-bottom: 0;
 }

@@ -158,25 +158,15 @@ src/templates/
 │   ├── ModernTemplate.module.css    # Template-specific styles
 │   └── components/                  # Template-specific components
 │       ├── ResumeSidebar.jsx
-│       ├── ResumeSidebar.module.css
 │       ├── ResumeMain.jsx
-│       ├── ResumeMain.module.css
 │       ├── ResumeHeader.jsx
-│       ├── ResumeHeader.module.css
 │       ├── ContactSection.jsx
-│       ├── ContactSection.module.css
 │       ├── AboutMeSection.jsx
-│       ├── AboutMeSection.module.css
 │       ├── EducationSection.jsx
-│       ├── EducationSection.module.css
 │       ├── ExperienceSection.jsx
-│       ├── ExperienceSection.module.css
 │       ├── ProjectsSection.jsx
-│       ├── ProjectsSection.module.css
 │       ├── SkillsSection.jsx
-│       ├── SkillsSection.module.css
-│       ├── SidebarPhoto.jsx
-│       └── SidebarPhoto.module.css
+│       └── SidebarPhoto.jsx
 ├── cleanTemplate/
 │   ├── CleanTemplate.jsx            # Main template component
 │   ├── CleanTemplate.module.css     # Template-specific styles
@@ -195,15 +185,9 @@ src/templates/
 │       ├── ATSHeader.jsx
 │       ├── SummarySection.jsx
 │       ├── ExperienceSection.jsx
-│       ├── ExperienceSection.module.css
 │       ├── EducationSection.jsx
-│       ├── EducationSection.module.css
 │       ├── ProjectsSection.jsx
-│       ├── ProjectsSection.module.css
-│       ├── ATSSkillsSection.jsx
-│       ├── ATSSkillsSection.module.css
-│       ├── AboutMeSection.jsx
-│       └── AboutMeSection.module.css
+│       └── ATSSkillsSection.jsx
 └── atsTemplate/
     ├── AtsTemplate.jsx              # Main template component
     ├── AtsTemplate.module.css       # Template-specific styles
@@ -229,21 +213,15 @@ formatmycv/
 │   │   │   ├── CutoffIndicator.jsx
 │   │   │   └── CutoffIndicator.module.css
 │   │   ├── EditPanel/
-│   │   │   ├── EditPanel.jsx
-│   │   │   └── EditPanel.module.css
+│   │   │   └── EditPanel.jsx
 │   │   ├── Form/                  # Form components
 │   │   │   ├── PersonalInfo.jsx   # Personal information section
-│   │   │   ├── PersonalInfo.module.css
 │   │   │   ├── Summary.jsx        # Professional summary section
-│   │   │   ├── Summary.module.css
 │   │   │   ├── Education.jsx      # Education section
-│   │   │   ├── Education.module.css
 │   │   │   ├── WorkExperience.jsx # Work experience section
-│   │   │   ├── WorkExperience.module.css
 │   │   │   ├── Skills.jsx         # Skills section
 │   │   │   ├── Skills.module.css
 │   │   │   ├── Projects.jsx       # Projects section
-│   │   │   ├── Projects.module.css
 │   │   │   ├── AccentColor.jsx     # Accent color controls
 │   │   │   └── AccentColor.module.css
 │   │   ├── Header/
@@ -252,6 +230,7 @@ formatmycv/
 │   │   ├── JsonPanel/
 │   │   │   ├── JsonPanel.jsx
 │   │   │   └── JsonPanel.module.css
+│   │   ├── SidePanel/             # Shared slide-out panel
 │   │   ├── PrintPage.jsx
 │   │   ├── PrintPage.module.css
 │   │   ├── TemplateSelector/

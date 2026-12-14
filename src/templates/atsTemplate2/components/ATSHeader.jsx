@@ -25,16 +25,26 @@ const ATSHeader = memo(({ personalInfo }) => {
       headerData.github && `GitHub: ${stripProtocol(headerData.github)}`,
       headerData.website && `Portfolio: ${stripProtocol(headerData.website)}`,
     ]
-    return items.filter(Boolean).join(' | ')
+    return items.filter(Boolean)
   }, [headerData])
 
   return (
     <header className={styles.atsHeader}>
       <div className={styles.atsNameTitle}>
-        <h1 className={styles.atsName}>{headerData.fullName}</h1>
-        <h2 className={styles.atsTitle}>{headerData.jobTitle}</h2>
+        {headerData.fullName && (
+          <h2 className={styles.atsName}>{headerData.fullName}</h2>
+        )}
+        {headerData.jobTitle && (
+          <p className={styles.atsTitle}>{headerData.jobTitle}</p>
+        )}
       </div>
-      <div className={styles.atsContactInfo}>{contactItems}</div>
+      <div className={styles.atsContactInfo}>
+        {contactItems.map((item, index) => (
+          <span key={index} className={styles.atsContactItem}>
+            {item}
+          </span>
+        ))}
+      </div>
     </header>
   )
 })

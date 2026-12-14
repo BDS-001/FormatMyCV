@@ -1,4 +1,4 @@
-import { useState, useRef, useLayoutEffect } from 'react'
+import { useRef, useState, useContext, useEffect, useLayoutEffect } from 'react'
 import ModernTemplate from '../templates/modernTemplate/ModernTemplate'
 import CleanTemplate from '../templates/cleanTemplate/CleanTemplate'
 import AtsTemplate from '../templates/atsTemplate/AtsTemplate'
@@ -11,12 +11,18 @@ import TemplateSelector from './TemplateSelector/TemplateSelector'
 import ConfirmationModal from './ConfirmationModal/ConfirmationModal'
 import JsonPanel from './JsonPanel/JsonPanel'
 import CutoffIndicator from './CutoffIndicator/CutoffIndicator'
-import { useContext } from 'react'
 import useResume from '../context/resumeContext'
 
 function PrintPageContent() {
-  const [template, setTemplate] = useState('ats')
-  const { resumeData, accentColor, accentColorEnabled } = useResume()
+  const {
+    resumeData,
+    accentColor,
+    accentColorEnabled,
+    currentTemplate: template,
+    setCurrentTemplate: setTemplate,
+    loadExample,
+  } = useResume()
+  const [showExampleModal, setShowExampleModal] = useState(false)
   const {
     activeSection,
     showModal,
@@ -43,17 +49,36 @@ function PrintPageContent() {
     return () => window.removeEventListener('resize', setHeaderHeight)
   }, [])
 
+  const fullName = resumeData.personalInfo.fullName.trim()
+  useEffect(() => {
+    const originalTitle = document.title
+    const setTitle = () => {
+      if (fullName) document.title = `${fullName} Resume`
+    }
+    const restoreTitle = () => {
+      document.title = originalTitle
+    }
+    window.addEventListener('beforeprint', setTitle)
+    window.addEventListener('afterprint', restoreTitle)
+    return () => {
+      window.removeEventListener('beforeprint', setTitle)
+      window.removeEventListener('afterprint', restoreTitle)
+    }
+  }, [fullName])
+
   return (
     <>
       <div ref={headerRef} className={`${styles.headerWrapper} noPrint`}>
         <Header
           activeSection={activeSection}
+          isJsonPanelOpen={isJsonPanelOpen}
           onSectionClick={handleSectionClick}
+          onLoadExampleClick={() => setShowExampleModal(true)}
           onClearClick={handleClearClick}
           onJsonSettingsClick={handleJsonSettingsClick}
         />
       </div>
-      <div className={styles.printPageWrapper}>
+      <main className={styles.printPageWrapper}>
         <EditPanel />
         <JsonPanel isOpen={isJsonPanelOpen} onClose={closeJsonPanel} />
         <div className={`${styles.printControls} noPrint`}>
@@ -61,7 +86,11 @@ function PrintPageContent() {
             value={template}
             onChange={e => setTemplate(e.target.value)}
           />
-          <button onClick={() => window.print()} className="btn download icon">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="btn download icon"
+          >
             Print / Save PDF
           </button>
         </div>
@@ -96,12 +125,24 @@ function PrintPageContent() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
+
+      <ConfirmationModal
+        isOpen={showExampleModal}
+        onConfirm={() => {
+          loadExample()
+          setShowExampleModal(false)
+        }}
+        onCancel={() => setShowExampleModal(false)}
+        confirmLabel="Load example"
+        message="Load the example resume? This replaces your current form data."
+      />
 
       <ConfirmationModal
         isOpen={showModal}
         onConfirm={handleConfirmClear}
         onCancel={handleCancelClear}
+        confirmLabel="Clear resume"
         message="Are you sure you want to clear all form data? This action cannot be undone."
       />
     </>

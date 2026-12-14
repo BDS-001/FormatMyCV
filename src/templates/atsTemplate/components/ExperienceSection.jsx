@@ -1,5 +1,9 @@
 import { memo } from 'react'
-import { stripProtocol } from '../../../utils/formatters'
+import {
+  stripProtocol,
+  formatDateRange,
+  hrefFor,
+} from '../../../utils/formatters'
 import styles from '../AtsTemplate.module.css'
 
 function parseBullets(text = '') {
@@ -19,27 +23,22 @@ const ExperienceSection = memo(({ experience = [] }) => {
       <h3 className={styles.uniSectionTitle}>Experience</h3>
       <div>
         {items.map((exp, idx) => {
-          const bullets = parseBullets(exp.responsibilities).slice(0, 3)
+          const bullets = parseBullets(exp.responsibilities)
           return (
             <article key={idx} className={styles.uniItem}>
               <div className={styles.uniItemHeader}>
                 <h4 className={styles.uniItemTitle}>{exp.position}</h4>
                 <div className={styles.uniItemMeta}>
-                  {exp.startDate && exp.endDate
-                    ? `${exp.startDate} – ${exp.endDate}`
-                    : exp.startDate || exp.endDate || ''}
+                  {formatDateRange(exp.startDate, exp.endDate, ' – ')}
                 </div>
               </div>
               <div className={styles.uniItemSub}>
-                {exp.company} — {exp.location}
+                {[exp.company, exp.location].filter(Boolean).join(' — ')}
                 {exp.link && (
                   <>
-                    {' '}
-                    •{' '}
+                    {(exp.company || exp.location) && ' • '}
                     <a
-                      href={
-                        exp.link.startsWith('http') ? exp.link : `//${exp.link}`
-                      }
+                      href={hrefFor(exp.link)}
                       target="_blank"
                       rel="noopener noreferrer"
                     >

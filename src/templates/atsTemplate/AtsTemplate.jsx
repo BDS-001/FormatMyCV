@@ -15,13 +15,13 @@ export default function AtsTemplate({ resumeData, accentColor = '' }) {
       style={{ '--accent-color': templateAccentColor }}
     >
       <Header personalInfo={resumeData.personalInfo} />
-      <main className={styles.uniMain}>
+      <div className={styles.uniMain}>
         <SummarySection summary={resumeData.personalInfo?.summary} />
         <SkillsSection skills={resumeData.skills} />
         <ExperienceSection experience={resumeData.experience} />
         <ProjectsSection projects={resumeData.projects} />
         <EducationSection education={resumeData.education} />
-      </main>
+      </div>
     </div>
   )
 }

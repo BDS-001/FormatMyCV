@@ -16,6 +16,7 @@ export default function EditorProvider({ children }) {
     } else {
       setActiveSection(section)
       setIsEditPanelOpen(true)
+      setIsJsonPanelOpen(false)
     }
   }
 
@@ -33,7 +34,8 @@ export default function EditorProvider({ children }) {
   }
 
   const handleJsonSettingsClick = () => {
-    setIsJsonPanelOpen(true)
+    if (!isJsonPanelOpen) closeEditPanel()
+    setIsJsonPanelOpen(!isJsonPanelOpen)
   }
 
   const closeJsonPanel = () => {

@@ -1,103 +1,76 @@
 import useResume from '../../context/resumeContext'
-import { useMemo } from 'react'
+import { linkProps } from './linkProps'
+
+const FIELDS = [
+  {
+    name: 'fullName',
+    label: 'Full Name',
+    placeholder: 'e.g. John Smith',
+    autoComplete: 'name',
+  },
+  {
+    name: 'jobTitle',
+    label: 'Job Title',
+    placeholder: 'e.g. Software Engineer',
+    autoComplete: 'organization-title',
+  },
+  {
+    name: 'email',
+    label: 'Email',
+    placeholder: 'e.g. john@example.com',
+    type: 'email',
+    autoComplete: 'email',
+  },
+  { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel' },
+  { name: 'location', label: 'Location', placeholder: 'e.g. New York, NY' },
+  {
+    name: 'linkedin',
+    label: 'LinkedIn',
+    placeholder: 'e.g. linkedin.com/in/johnsmith',
+    autoComplete: 'url',
+    ...linkProps,
+  },
+  {
+    name: 'github',
+    label: 'GitHub',
+    placeholder: 'e.g. github.com/johnsmith',
+    autoComplete: 'url',
+    ...linkProps,
+  },
+  {
+    name: 'website',
+    label: 'Website',
+    placeholder: 'e.g. johnsmith.com',
+    autoComplete: 'url',
+    ...linkProps,
+  },
+]
 
 export default function PersonalInfo() {
   const { resumeData, setResumeData } = useResume()
-  const personalInfo = useMemo(() => {
-    return resumeData.personalInfo
-  }, [resumeData.personalInfo])
+  const { personalInfo } = resumeData
 
   const handleUpdate = (field, value) => {
     setResumeData({
       ...resumeData,
-      personalInfo: {
-        ...resumeData.personalInfo,
-        [field]: value,
-      },
+      personalInfo: { ...personalInfo, [field]: value },
     })
   }
 
   return (
     <div className="formSection">
-      <div className="formGroup">
-        <label htmlFor="fullName">Full Name</label>
-        <input
-          type="text"
-          id="fullName"
-          placeholder="e.g. John Smith"
-          value={personalInfo.fullName || ''}
-          onChange={e => handleUpdate('fullName', e.target.value)}
-        />
-      </div>
-      <div className="formGroup">
-        <label htmlFor="jobTitle">Job Title</label>
-        <input
-          type="text"
-          id="jobTitle"
-          placeholder="e.g. Software Engineer"
-          value={personalInfo.jobTitle || ''}
-          onChange={e => handleUpdate('jobTitle', e.target.value)}
-        />
-      </div>
-      <div className="formGroup">
-        <label htmlFor="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="e.g. john@example.com"
-          value={personalInfo.email || ''}
-          onChange={e => handleUpdate('email', e.target.value)}
-        />
-      </div>
-      <div className="formGroup">
-        <label htmlFor="phone">Phone</label>
-        <input
-          type="tel"
-          id="phone"
-          value={personalInfo.phone || ''}
-          onChange={e => handleUpdate('phone', e.target.value)}
-        />
-      </div>
-      <div className="formGroup">
-        <label htmlFor="location">Location</label>
-        <input
-          type="text"
-          id="location"
-          placeholder="e.g. New York, NY"
-          value={personalInfo.location || ''}
-          onChange={e => handleUpdate('location', e.target.value)}
-        />
-      </div>
-      <div className="formGroup">
-        <label htmlFor="linkedin">LinkedIn</label>
-        <input
-          type="text"
-          id="linkedin"
-          placeholder="e.g. linkedin.com/in/johnsmith"
-          value={personalInfo.linkedin || ''}
-          onChange={e => handleUpdate('linkedin', e.target.value)}
-        />
-      </div>
-      <div className="formGroup">
-        <label htmlFor="github">GitHub</label>
-        <input
-          type="text"
-          id="github"
-          placeholder="e.g. github.com/johnsmith"
-          value={personalInfo.github || ''}
-          onChange={e => handleUpdate('github', e.target.value)}
-        />
-      </div>
-      <div className="formGroup">
-        <label htmlFor="website">Website</label>
-        <input
-          type="text"
-          id="website"
-          placeholder="e.g. johnsmith.com"
-          value={personalInfo.website || ''}
-          onChange={e => handleUpdate('website', e.target.value)}
-        />
-      </div>
+      {FIELDS.map(({ name, label, ...props }) => (
+        <div key={name} className="formGroup">
+          <label htmlFor={name}>{label}</label>
+          <input
+            type="text"
+            {...props}
+            id={name}
+            value={personalInfo[name] || ''}
+            onChange={e => handleUpdate(name, e.target.value)}
+          />
+        </div>
+      ))}
     </div>
   )
 }

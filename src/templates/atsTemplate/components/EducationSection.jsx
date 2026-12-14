@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import styles from '../AtsTemplate.module.css'
+import { formatDateRange } from '../../../utils/formatters'
 
 const EducationSection = memo(({ education = [] }) => {
   const items = Array.isArray(education) ? education : []
@@ -10,10 +11,7 @@ const EducationSection = memo(({ education = [] }) => {
       <h3 className={styles.uniSectionTitle}>Education</h3>
       <div>
         {items.map((edu, idx) => {
-          const dateRange =
-            edu.startDate && edu.endDate
-              ? `${edu.startDate} – ${edu.endDate}`
-              : edu.startDate || edu.endDate || ''
+          const dateRange = formatDateRange(edu.startDate, edu.endDate, ' – ')
 
           return (
             <article key={idx} className={styles.uniItem}>
@@ -25,9 +23,12 @@ const EducationSection = memo(({ education = [] }) => {
               </div>
               {(edu.school || edu.location || edu.gpa) && (
                 <div className={styles.uniItemSub}>
-                  {edu.school}
-                  {edu.location ? ` — ${edu.location}` : ''}
-                  {edu.gpa ? ` • GPA: ${edu.gpa}` : ''}
+                  {[
+                    [edu.school, edu.location].filter(Boolean).join(' — '),
+                    edu.gpa && `GPA: ${edu.gpa}`,
+                  ]
+                    .filter(Boolean)
+                    .join(' • ')}
                 </div>
               )}
               {edu.courses && (

@@ -6,7 +6,7 @@ const SkillsSection = memo(({ skills = [] }) => {
 
   return (
     <section className={styles.cleanSection}>
-      <h2 className={styles.cleanSectionTitle}>Skills</h2>
+      <h3 className={styles.cleanSectionTitle}>Skills</h3>
       <ul className={styles.cleanSkillsList}>
         {skills.map((skill, index) => (
           <li key={index}>{skill}</li>

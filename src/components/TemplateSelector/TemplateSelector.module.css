@@ -3,10 +3,9 @@
   border-radius: 6px;
   color: var(--text);
   background-color: var(--panel);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--control-border);
   cursor: pointer;
   font: inherit;
-  outline: none;
   width: auto;
   margin: 0;
   transition: all 0.2s ease;
@@ -14,7 +13,6 @@
 
 .templateSelector:hover {
   background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.15);
 }
 
 .templateSelector option {

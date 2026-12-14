@@ -1,26 +1,25 @@
 import { memo } from 'react'
-import { stripProtocol } from '../../../utils/formatters'
+import { stripProtocol, hrefFor } from '../../../utils/formatters'
 import styles from '../ModernTemplate.module.css'
+import BulletedText from '../../../components/BulletedText'
 
 const ProjectsSection = memo(({ projects = [] }) => {
   if (projects.length === 0) return null
 
   return (
-    <div className={styles.resumeSection} id="projectsSection">
-      <div className={styles.resumeSectionTitle}>PROJECTS</div>
-      <div id="previewProjects">
+    <div className={styles.resumeSection}>
+      <h3 className={styles.resumeSectionTitle}>PROJECTS</h3>
+      <div>
         {projects.map((project, index) => (
           <div key={index} className={styles.resumeItem}>
             <div className={styles.resumeItemHeader}>
-              <div className={styles.resumeItemTitle}>{project.title}</div>
+              {project.title && (
+                <h4 className={styles.resumeItemTitle}>{project.title}</h4>
+              )}
               {project.link && (
                 <div className={styles.resumeItemLink}>
                   <a
-                    href={
-                      project.link.startsWith('http')
-                        ? project.link
-                        : `//${project.link}`
-                    }
+                    href={hrefFor(project.link)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -29,12 +28,11 @@ const ProjectsSection = memo(({ projects = [] }) => {
                 </div>
               )}
             </div>
-            <div
+            <BulletedText
+              text={project.description}
               className={styles.resumeItemDescription}
-              dangerouslySetInnerHTML={{
-                __html: project.description.replace(/\n/g, '<br/>'),
-              }}
-            ></div>
+              listClassName={styles.bulletPoints}
+            />
           </div>
         ))}
       </div>

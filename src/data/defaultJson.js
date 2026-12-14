@@ -71,7 +71,7 @@ const example = {
     github: 'github.com/johnsmith',
     website: 'johnsmith.dev',
     summary:
-      'Experienced software engineer with 8+ years of expertise in full-stack development. Passionate about creating scalable web applications and solving complex problems.',
+      'Full-stack engineer building fast, reliable web products with React, Node.js and AWS. Leads small teams from design through launch, with a focus on performance and testing.',
   },
   education: [
     {
@@ -101,7 +101,7 @@ const example = {
       startDate: 'Jun 2019',
       endDate: 'Present',
       responsibilities:
-        '• Led a team of 5 engineers to deliver a scalable microservices architecture\n• Reduced API response time by 40% through performance optimization\n• Implemented CI/CD pipeline reducing deployment time by 60%',
+        '• Led 5 engineers in moving a monolith to microservices, halving outages\n• Cut p95 API latency by 40% through query tuning and Redis caching\n• Built a CI/CD pipeline that reduced deploy time from 45 to 15 minutes',
     },
     {
       company: 'DataCorp',
@@ -110,27 +110,27 @@ const example = {
       startDate: 'Jul 2016',
       endDate: 'May 2019',
       responsibilities:
-        '• Developed RESTful APIs serving over 1 million requests daily\n• Collaborated with product team to implement user-facing features\n• Mentored junior developers and conducted code reviews',
+        '• Built REST and GraphQL APIs serving over 1 million requests per day\n• Shipped a self-serve reporting dashboard used by 2,000+ customers\n• Mentored 3 junior engineers and introduced code review standards',
     },
   ],
   skills: [
-    'Languages: JavaScript, Python',
-    'Frameworks: React, Node.js',
+    'Languages: JavaScript, TypeScript, Python, SQL',
+    'Frontend: React, Next.js, HTML, CSS',
+    'Backend: Node.js, Express, REST, GraphQL',
     'Cloud & DevOps: AWS, Docker, Kubernetes',
-    'Databases: MongoDB, PostgreSQL',
-    'APIs: GraphQL',
+    'Databases: PostgreSQL, MongoDB, Redis',
   ],
   projects: [
     {
       title: 'E-commerce Platform',
       description:
-        '• Built a full-stack e-commerce platform using React, Node.js, and MongoDB\n• Implemented secure payment processing with Stripe\n• Deployed on AWS with auto-scaling capabilities',
+        '• Built a full-stack store with React, Node.js and MongoDB\n• Integrated Stripe payments with webhooks for orders and refunds\n• Deployed on AWS with auto-scaling; load-tested to 500 concurrent users',
       link: 'github.com/johnsmith/ecommerce',
     },
     {
       title: 'Machine Learning Image Classifier',
       description:
-        '• Developed a deep learning model for image classification with 95% accuracy\n• Used TensorFlow and Python to train on a dataset of 50,000 images\n• Deployed as a web service with a React frontend',
+        '• Trained a TensorFlow image classifier to 95% accuracy on 50,000 images\n• Served the model through a Python API with a React front end\n• Cut inference time by 30% using model quantization',
       link: 'github.com/johnsmith/image-classifier',
     },
   ],

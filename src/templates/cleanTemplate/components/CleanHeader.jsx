@@ -5,12 +5,20 @@ import { formatPhone, stripProtocol } from '../../../utils/formatters'
 const CleanHeader = memo(({ personalInfo }) => {
   if (!personalInfo) return null
 
-  const { fullName, jobTitle, email, phone, location, linkedin, website } =
-    personalInfo
+  const {
+    fullName,
+    jobTitle,
+    email,
+    phone,
+    location,
+    linkedin,
+    github,
+    website,
+  } = personalInfo
 
   return (
     <header className={styles.cleanHeader}>
-      {fullName && <h1 className={styles.cleanName}>{fullName}</h1>}
+      {fullName && <h2 className={styles.cleanName}>{fullName}</h2>}
       {jobTitle && <p className={styles.cleanTitle}>{jobTitle}</p>}
 
       <div className={styles.cleanContact}>
@@ -23,6 +31,9 @@ const CleanHeader = memo(({ personalInfo }) => {
           <div className={styles.cleanContactItem}>
             {stripProtocol(linkedin)}
           </div>
+        )}
+        {github && (
+          <div className={styles.cleanContactItem}>{stripProtocol(github)}</div>
         )}
         {website && (
           <div className={styles.cleanContactItem}>

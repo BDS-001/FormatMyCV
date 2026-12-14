@@ -1,42 +1,39 @@
-import { useState, createContext, useContext } from 'react'
+import { useState, useCallback, useMemo, useRef } from 'react'
 import Toast from '../components/Toast/Toast'
-
-const ToastContext = createContext()
-
-export const useToast = () => {
-  const context = useContext(ToastContext)
-  if (!context) {
-    throw new Error('useToast must be used within ToastProvider')
-  }
-  return context
-}
+import { toastContext } from '../context/toastContext'
 
 export default function ToastProvider({ children }) {
-  const [toast, setToast] = useState({
-    isVisible: false,
-    message: '',
-    type: 'success',
-  })
+  const [toast, setToast] = useState(null)
+  const nextId = useRef(0)
 
-  const showToast = (message, type = 'success') => {
-    setToast({ isVisible: true, message, type })
-  }
+  const showToast = useCallback((message, type = 'success') => {
+    nextId.current += 1
+    setToast({ id: nextId.current, message, type })
+  }, [])
 
-  const hideToast = () => {
-    setToast(prev => ({ ...prev, isVisible: false }))
-  }
+  const hideToast = useCallback(() => setToast(null), [])
+  const value = useMemo(() => ({ showToast }), [showToast])
+
+  const renderToast = isError =>
+    toast &&
+    (toast.type === 'error') === isError && (
+      <Toast
+        key={toast.id}
+        message={toast.message}
+        type={toast.type}
+        onClose={hideToast}
+      />
+    )
 
   return (
-    <ToastContext.Provider value={{ showToast }}>
+    <toastContext.Provider value={value}>
       {children}
-      {toast.isVisible && (
-        <Toast
-          message={toast.message}
-          type={toast.type}
-          isVisible={toast.isVisible}
-          onClose={hideToast}
-        />
-      )}
-    </ToastContext.Provider>
+      <div role="status" className="noPrint">
+        {renderToast(false)}
+      </div>
+      <div role="alert" className="noPrint">
+        {renderToast(true)}
+      </div>
+    </toastContext.Provider>
   )
 }

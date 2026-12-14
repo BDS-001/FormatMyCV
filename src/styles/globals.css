@@ -10,6 +10,7 @@
   --danger: #ff6d8d;
   --tmp: #ff5733;
   --radius: 8px;
+  --control-border: rgba(255, 255, 255, 0.38);
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   color-scheme: dark;
 }
@@ -21,13 +22,14 @@ html {
   min-height: 100%;
   background: var(--bg);
   background-attachment: fixed;
+  scrollbar-color: rgba(255, 255, 255, 0.45) var(--panel);
 }
 body {
   margin: 0;
   min-height: 100%;
   color: var(--text);
   font:
-    14px/1.4 ui-sans-serif,
+    0.875rem/1.4 ui-sans-serif,
     system-ui,
     -apple-system,
     Segoe UI,
@@ -50,12 +52,13 @@ body {
   border-radius: 8px;
   color: var(--text);
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: all 0.2s ease;
+  border: 1px solid var(--control-border);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 .btn:hover {
   background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.15);
 }
 .btn:active {
   background: rgba(255, 255, 255, 0.08);
@@ -67,34 +70,38 @@ body {
 }
 .btn.ghost {
   background: transparent;
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--control-border);
+}
+.btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--text);
 }
 .btn.brand {
   background: rgba(109, 140, 255, 0.15);
-  border-color: rgba(109, 140, 255, 0.3);
+  border-color: rgba(109, 140, 255, 0.7);
   color: #a8c1ff;
 }
 .btn.brand:hover {
   background: rgba(109, 140, 255, 0.2);
-  border-color: rgba(109, 140, 255, 0.4);
+  border-color: rgba(109, 140, 255, 0.7);
 }
 .btn.download {
   background: rgba(141, 240, 200, 0.12);
-  border-color: rgba(141, 240, 200, 0.25);
+  border-color: rgba(141, 240, 200, 0.7);
   color: #a8f0d2;
 }
 .btn.download:hover {
   background: rgba(141, 240, 200, 0.18);
-  border-color: rgba(141, 240, 200, 0.35);
+  border-color: rgba(141, 240, 200, 0.7);
 }
 .btn.clipboard {
   background: rgba(147, 112, 219, 0.12);
-  border-color: rgba(147, 112, 219, 0.25);
+  border-color: rgba(147, 112, 219, 0.7);
   color: #b899e0;
 }
 .btn.clipboard:hover {
   background: rgba(147, 112, 219, 0.18);
-  border-color: rgba(147, 112, 219, 0.35);
+  border-color: rgba(147, 112, 219, 0.7);
 }
 
 input,
@@ -104,12 +111,14 @@ select {
   padding: 0.65rem 0.9rem;
   margin: 0.4rem 0;
   font: inherit;
+  font-size: 1rem;
   color: var(--text);
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--control-border);
   border-radius: 8px;
-  outline: none;
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
   resize: vertical;
 }
 
@@ -122,7 +131,6 @@ input:hover,
 textarea:hover,
 select:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.15);
 }
 
 input:focus,
@@ -137,28 +145,17 @@ select option {
   color: #000;
 }
 
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--brand2);
+  outline-offset: 2px;
+}
+
 textarea {
   min-height: 150px;
   line-height: 1.5;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
 }
 
 label {
@@ -179,14 +176,43 @@ label {
 
 .btn.danger {
   background: rgba(255, 109, 141, 0.1);
-  border-color: rgba(255, 109, 141, 0.25);
+  border-color: rgba(255, 109, 141, 0.7);
   color: #ffa3bb;
   font-size: 0.8rem;
   margin-top: 0.75rem;
 }
 .btn.danger:hover {
   background: rgba(255, 109, 141, 0.15);
-  border-color: rgba(255, 109, 141, 0.35);
+  border-color: rgba(255, 109, 141, 0.7);
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 1rem;
+}
+
+.fieldGroup {
+  border: 0;
+  padding: 0;
+}
+
+.fieldGroup > legend,
+.listItem > legend {
+  color: var(--text);
+  font-weight: 500;
+  padding: 0 0.25rem;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 .dynamicList {
@@ -233,7 +259,7 @@ label {
 
 :root {
   --mobile-touch-target: 36px;
-  --mobile-font-size: 14px;
+  --mobile-font-size: 1rem;
 }
 
 @media screen and (max-width: 768px) {
@@ -274,13 +300,6 @@ label {
   .listItem {
     padding: 0.75rem;
   }
-}
-
-* {
-  -webkit-user-select: text;
-  -moz-user-select: text;
-  -ms-user-select: text;
-  user-select: text;
 }
 
 @media print {
